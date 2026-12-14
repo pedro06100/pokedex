@@ -280,8 +280,28 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  // TODO ★★★ À toi de jouer : remplis la fiche avec ce Pokémon (spécification ci-dessus).
-  // Pourquoi, découpage et indices : page de l'étape 2, section « showDetail ».
+  // La couleur de la fiche : celle du type principal.
+  document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
+
+  // Les textes.
+  document.querySelector('#detail-name').textContent = pokemon.name;
+  document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
+  document.querySelector('#detail-weight').textContent = pokemon.weight;
+  document.querySelector('#detail-height').textContent = pokemon.height;
+  document.querySelector('#detail-abilities').textContent = pokemon.abilities.join('\n');
+  document.querySelector('#detail-description').textContent = pokemon.description;
+
+  const image = document.querySelector('#detail-image');
+  image.src = pokemon.image;
+  image.alt = pokemon.name;
+
+  // Les listes : on les vide avant de les remplir.
+  document.querySelector('#detail-types').replaceChildren(...pokemon.types.map(createTypePill));
+  document.querySelector('#detail-stats').replaceChildren(...pokemon.stats.map(createStatRow));
+
+  // Les flèches, grisées au premier et au dernier Pokémon.
+  document.querySelector('#detail-prev').disabled = pokemon.id === 1;
+  document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
 
   // Fourni : le bouton de l'équipe (étape 3), puis l'affichage de la fiche.
   updateTeamButton(pokemon);
