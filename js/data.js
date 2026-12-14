@@ -188,7 +188,10 @@ function getDescription(descriptions) {
  * @returns {{key: string, label: string}[]}
  */
 function getTypes(rawTypes, typesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawTypes.map((rawType) => {
+    const type = typesList.find((item) => item.name === rawType.type);
+    return { key: rawType.type, label: type ? type.names.fr : rawType.type };
+  });
 }
 
 /**
@@ -216,7 +219,10 @@ function getTypes(rawTypes, typesList) {
  * @returns {string[]}
  */
 function getAbilities(rawAbilities, abilitiesList) {
-  // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawAbilities.map((rawAbility) => {
+    const ability = abilitiesList.find((item) => item.name === rawAbility.ability);
+    return ability ? ability.names.fr : rawAbility.ability;
+  });
 }
 
 /**
