@@ -75,6 +75,8 @@ function createCard(pokemon) {
   button.type = 'button';
   button.className = 'card';
   button.dataset.id = pokemon.id;
+  // Les cartes sont recréées à chaque recherche : elles doivent savoir tout de suite si le Pokémon est dans l'équipe.
+  button.classList.toggle('card-in-team', isInTeam(pokemon.id));
   button.append(number, image, name);
 
   const item = document.createElement('li');
