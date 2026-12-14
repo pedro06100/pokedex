@@ -174,7 +174,31 @@ function refreshList() {
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
 function setupList() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « setupList ».
+  // 1. La recherche, à chaque lettre tapée.
+  searchInput.addEventListener('input', () => {
+    criteria.query = searchInput.value;
+    refreshList();
+  });
+
+  // 2. Le tri : bascule entre le numéro (#) et le nom (A).
+  sortButton.addEventListener('click', () => {
+    const byName = criteria.sort === 'number';
+    criteria.sort = byName ? 'name' : 'number';
+    sortButton.textContent = byName ? 'A' : '#';
+    sortButton.dataset.sort = criteria.sort;
+    sortButton.setAttribute('aria-label', byName ? 'Trier par numéro' : 'Trier par nom');
+    refreshList();
+  });
+
+  // 3. Un seul écouteur pour toutes les cartes (délégation d'événements).
+  listElement.addEventListener('click', (event) => {
+    const card = event.target.closest('.card');
+    if (!card) {
+      return; // clic entre deux cartes
+    }
+    showDetail(Number(card.dataset.id));
+  });
+
   // TODO ★★★ Les flèches de la fiche : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 2, section « Les flèches ».
 }
 
