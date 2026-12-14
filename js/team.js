@@ -142,8 +142,29 @@ function updateTeamButton(pokemon) {
  *   - c'est la seule fonction qui affiche l'équipe : après elle, tout l'écran dit la même chose que team.
  */
 function renderTeam() {
-  // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « renderTeam ».
-  // TODO ★★★ Les emplacements de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  // Les deux compteurs.
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+
+  // Les cartes de la liste.
+  document.querySelectorAll('.card').forEach((card) => {
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
+  });
+
+  // Pas d'enregistrement pour une équipe vide.
+  document.querySelector('#team-form button').disabled = team.length === 0;
+
+  // ★★★ L'écran « Mon équipe » : les membres, puis des emplacements libres jusqu'à TEAM_MAX.
+  const members = team
+    .map((id) => allPokemons.find((pokemon) => pokemon.id === id))
+    .filter(Boolean);
+  const slots = [];
+  for (let index = 0; index < TEAM_MAX; index += 1) {
+    slots.push(members[index] ? createSlot(members[index]) : createEmptySlot());
+  }
+  document.querySelector('#team-slots').replaceChildren(...slots);
+
+  renderSummary(members);
 }
 
 /**
