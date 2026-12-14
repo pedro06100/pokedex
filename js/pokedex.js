@@ -98,7 +98,10 @@ function createCard(pokemon) {
  * @param {Pokemon[]} pokemons
  */
 function renderList(pokemons) {
-  // TODO ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « renderList ».
+  listElement.replaceChildren(...pokemons.map(createCard));
+  listStatus.textContent = pokemons.length === 0
+    ? 'Aucun Pokémon ne correspond à votre recherche.'
+    : '';
 }
 
 /**
