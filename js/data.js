@@ -160,7 +160,6 @@ function getDescription(descriptions) {
     return '';
   }
   const latest = frenchOnes[frenchOnes.length - 1];
-  // \n, \f et les espaces en trop deviennent une seule espace.
   return latest.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
@@ -329,7 +328,6 @@ function toPokemon(rawPokemon, typesList, abilitiesList) {
  */
 async function fetchJson(fileName) {
   const response = await fetch(DATA_URL + fileName);
-  // fetch ne lance pas d'erreur sur un 404 ou un 500 : on le vérifie nous-mêmes.
   if (!response.ok) {
     throw new Error(`Impossible de charger ${fileName} (erreur ${response.status})`);
   }
@@ -355,7 +353,6 @@ async function fetchJson(fileName) {
  * @returns {Promise<Pokemon[]>}
  */
 async function loadPokedex() {
-  // Les trois fichiers se chargent en parallèle.
   const [rawPokemons, typesList, abilitiesList] = await Promise.all([
     fetchJson('pokemons.json'),
     fetchJson('types.json'),

@@ -108,7 +108,6 @@ function showDetailMessage(text) {
 function updateTeamButton(pokemon) {
   const button = document.querySelector('#team-toggle');
 
-  // D'abord l'état de départ, sinon le « Retirer » d'un Pokémon reste sur la fiche du suivant.
   button.classList.remove('button-outline');
   button.disabled = false;
   showDetailMessage('');
@@ -142,19 +141,15 @@ function updateTeamButton(pokemon) {
  *   - c'est la seule fonction qui affiche l'équipe : après elle, tout l'écran dit la même chose que team.
  */
 function renderTeam() {
-  // Les deux compteurs.
   document.querySelector('#team-count').textContent = team.length;
   document.querySelector('#team-count-badge').textContent = team.length;
 
-  // Les cartes de la liste.
   document.querySelectorAll('.card').forEach((card) => {
     card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
   });
 
-  // Pas d'enregistrement pour une équipe vide.
   document.querySelector('#team-form button').disabled = team.length === 0;
 
-  // ★★★ L'écran « Mon équipe » : les membres, puis des emplacements libres jusqu'à TEAM_MAX.
   const members = team
     .map((id) => allPokemons.find((pokemon) => pokemon.id === id))
     .filter(Boolean);
@@ -182,7 +177,6 @@ function renderTeam() {
  *   - le bloc de fin (le formulaire et le premier renderTeam) est fourni : laisse-le.
  */
 function setupTeam() {
-  // Le bouton de la fiche : ajoute ou retire le Pokémon affiché.
   document.querySelector('#team-toggle').addEventListener('click', () => {
     if (isInTeam(currentPokemon.id)) {
       removeFromTeam(currentPokemon.id);
@@ -193,10 +187,9 @@ function setupTeam() {
     const result = addToTeam(currentPokemon.id);
     renderTeam();
     updateTeamButton(currentPokemon);
-    showDetailMessage(result.message); // après updateTeamButton, qui vide le message
+    showDetailMessage(result.message);
   });
 
-  // ★★★ Les boutons × de « Mon équipe » : un seul écouteur (délégation).
   document.querySelector('#team-slots').addEventListener('click', (event) => {
     const button = event.target.closest('.slot-remove');
     if (!button) {
@@ -301,7 +294,6 @@ function renderSummary(members) {
     return;
   }
 
-  // Les types couverts, sans doublon : une Map, rangée par clé anglaise.
   const types = new Map();
   members.forEach((pokemon) => {
     pokemon.types.forEach((type) => types.set(type.key, type));
@@ -310,7 +302,6 @@ function renderSummary(members) {
   typeList.className = 'summary-types';
   typeList.append(...[...types.values()].map(createTypePill));
 
-  // La moyenne du total des statistiques.
   const totals = members.map((pokemon) => pokemon.stats.reduce((sum, stat) => sum + stat.value, 0));
   const average = Math.round(totals.reduce((sum, total) => sum + total, 0) / members.length);
 

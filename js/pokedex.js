@@ -75,7 +75,6 @@ function createCard(pokemon) {
   button.type = 'button';
   button.className = 'card';
   button.dataset.id = pokemon.id;
-  // Les cartes sont recréées à chaque recherche : elles doivent savoir tout de suite si le Pokémon est dans l'équipe.
   button.classList.toggle('card-in-team', isInTeam(pokemon.id));
   button.append(number, image, name);
 
@@ -134,7 +133,6 @@ function normalize(text) {
  */
 function getVisiblePokemons() {
   const query = normalize(criteria.query).trim();
-  // Bonus : « 25 », « 025 » ou « #025 » cherchent par numéro.
   const digits = query.replace(/^#/, '');
   const byNumber = /^\d+$/.test(digits);
 
@@ -144,7 +142,6 @@ function getVisiblePokemons() {
       ? pokemon.id === Number(digits)
       : normalize(pokemon.name).includes(query)));
 
-  // filter et slice renvoient une copie : allPokemons garde son ordre.
   if (criteria.sort === 'name') {
     return found.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
   }
@@ -176,13 +173,11 @@ function refreshList() {
  *   - elles ont besoin de showDetail et de currentPokemon.
  */
 function setupList() {
-  // 1. La recherche, à chaque lettre tapée.
   searchInput.addEventListener('input', () => {
     criteria.query = searchInput.value;
     refreshList();
   });
 
-  // 2. Le tri : bascule entre le numéro (#) et le nom (A).
   sortButton.addEventListener('click', () => {
     const byName = criteria.sort === 'number';
     criteria.sort = byName ? 'name' : 'number';
@@ -192,16 +187,14 @@ function setupList() {
     refreshList();
   });
 
-  // 3. Un seul écouteur pour toutes les cartes (délégation d'événements).
   listElement.addEventListener('click', (event) => {
     const card = event.target.closest('.card');
     if (!card) {
-      return; // clic entre deux cartes
+      return;
     }
     showDetail(Number(card.dataset.id));
   });
 
-  // ★★★ Les flèches de la fiche : le numéro précédent ou suivant, quel que soit le tri.
   document.querySelector('#detail-prev').addEventListener('click', () => {
     showDetail(currentPokemon.id - 1);
   });
@@ -288,10 +281,8 @@ function showDetail(id) {
   }
   currentPokemon = pokemon;
 
-  // La couleur de la fiche : celle du type principal.
   document.querySelector('#view-detail').dataset.type = pokemon.types[0].key;
 
-  // Les textes.
   document.querySelector('#detail-name').textContent = pokemon.name;
   document.querySelector('#detail-number').textContent = `#${pokemon.number}`;
   document.querySelector('#detail-weight').textContent = pokemon.weight;
@@ -303,11 +294,9 @@ function showDetail(id) {
   image.src = pokemon.image;
   image.alt = pokemon.name;
 
-  // Les listes : on les vide avant de les remplir.
   document.querySelector('#detail-types').replaceChildren(...pokemon.types.map(createTypePill));
   document.querySelector('#detail-stats').replaceChildren(...pokemon.stats.map(createStatRow));
 
-  // Les flèches, grisées au premier et au dernier Pokémon.
   document.querySelector('#detail-prev').disabled = pokemon.id === 1;
   document.querySelector('#detail-next').disabled = pokemon.id === allPokemons.length;
 
