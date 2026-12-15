@@ -12,7 +12,7 @@ $pokemons = [
     ['id' => 25, 'name' => 'Pikachu', 'type' => 'Électrik'],
 ];
 
-// TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
+require __DIR__ . '/partials/header.php';
 ?>
 <p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
