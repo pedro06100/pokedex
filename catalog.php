@@ -14,7 +14,7 @@ $pokemons = [
 
 // TODO 4 ★★ À toi de jouer : colle ici le haut de la page (partials/header.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 4 ».
 ?>
-<p class="status"><!-- TODO 1 ★ À toi de jouer : le nombre de Pokémon de $pokemons. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 1 ». --> Pokémon</p>
+<p class="status"><?= count($pokemons) ?> Pokémon</p>
 <ul class="grid">
   <!-- TODO 2 ★ À toi de jouer : une carte par Pokémon, avec une boucle foreach autour du <li> ci-dessous. Pourquoi, découpage et indices : page de l'étape 4, section « TODO 2 ». -->
   <li>
