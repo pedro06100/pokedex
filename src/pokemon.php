@@ -78,6 +78,7 @@ function findAbilitiesById(PDO $db): array
     return $abilitiesById;
 }
 
+
 /**
  * ★ findAllPokemons : tous les Pokémon, du n° 1 au n° 151, chacun au format propre de lundi.
  *
@@ -96,10 +97,12 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-    // TODO 2 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 2 ».
+    $sql = 'SELECT * FROM pokemon ORDER BY id';
+    foreach ($db->query($sql) as $row) {
+        $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
+    }
     return $pokemons;
 }
-
 /**
  * ★★ findTypesById : les types de tous les Pokémon, en une seule requête, rangés par Pokémon.
  *
