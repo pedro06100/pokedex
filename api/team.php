@@ -17,8 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 }
 
 // TODO 2 ★ À toi de jouer : lis l'action et l'id envoyés par le JavaScript, comme un formulaire (dans $_POST). Pourquoi, découpage et indices : page de l'étape 6, section « TODO 2 ».
-$action = '';
-$id = 0;
+$action = $_POST['action'] ?? '';
+$id = (int) ($_POST['id'] ?? 0);
 
 if ($action === 'add') {
     $result = addToTeam(getDb(), $id);
