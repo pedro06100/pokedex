@@ -26,4 +26,4 @@ require __DIR__ . '/partials/header.php';
   </li>
   <?php endforeach; ?>
 </ul>
-<?php // TODO 5 ★★ À toi de jouer : colle ici le bas de la page (partials/footer.php). Pourquoi, découpage et indices : page de l'étape 4, section « TODO 5 ». ?>
+<?php require __DIR__ . '/partials/footer.php'; ?>
