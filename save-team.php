@@ -18,7 +18,11 @@ $team = getTeam();
 //   - le nom de l'équipe : $_POST['name'], sans les espaces autour ;
 //   - si ce nom est vide ou fait plus de 40 caractères, ou si l'équipe est vide :
 //     redirige vers my-teams.php?error=1, puis arrête le script.
-$name = '';
+$name = trim($_POST['name'] ?? '');
+if ($name === '' || mb_strlen($name) > 40 || count($team) === 0) {
+    header('Location: my-teams.php?error=1');
+    exit;
+}
 
 // TODO 2 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 7, section « TODO 2 ».
 //   - avec des requêtes préparées : un INSERT dans team, puis un INSERT dans team_member par Pokémon
