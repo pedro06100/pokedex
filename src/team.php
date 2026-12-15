@@ -60,7 +60,12 @@ function addToTeam(PDO $db, int $id): array
     if ($name === null) {
         return ['ok' => false, 'message' => "Ce Pokémon n'existe pas."];
     }
-    // TODO 6 ★★ À toi de jouer (après le TODO 5) : les deux règles de lundi. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 6 ».
+    if (in_array($id, getTeam(), true)) {
+        return ['ok' => false, 'message' => "$name est déjà dans votre équipe."];
+    }
+    if (count(getTeam()) >= TEAM_MAX) {
+        return ['ok' => false, 'message' => "Équipe complète (6/6) : retirez un Pokémon depuis Mon équipe."];
+    }
     $_SESSION['team'][] = $id;
     return ['ok' => true, 'message' => "$name rejoint votre équipe !"];
 }
