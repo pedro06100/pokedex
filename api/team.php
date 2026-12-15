@@ -10,6 +10,7 @@ require __DIR__ . '/../src/json.php';
 require __DIR__ . '/../src/team.php';
 
 // TODO 1 ★ À toi de jouer : démarre la session (sans elle, $_SESSION est oubliée après chaque requête). Pourquoi, découpage et indices : page de l'étape 6, section « TODO 1 ».
+session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     sendJson(['team' => getTeam()]);
