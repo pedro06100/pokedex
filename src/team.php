@@ -76,6 +76,7 @@ function addToTeam(PDO $db, int $id): array
  *   - le tableau rangé dans la session reste une vraie liste (0, 1, 2…), sans trou dans les index.
  */
 function removeFromTeam(int $id): void
-{
+{    $team = array_filter(getTeam(), fn($teamId) => $teamId !== $id);
+    $_SESSION['team'] = array_values($team);
     // TODO 5 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 6, section « TODO 5 ».
 }
