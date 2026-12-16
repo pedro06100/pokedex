@@ -2,6 +2,20 @@
 # Levels: ★ easy, ★★ medium. Instructions: step 8 and step 9 pages, section given in each TODO.
 
 services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: pokedex
+    ports:
+      - "3307:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./database:/docker-entrypoint-initdb.d:ro
+
+  # TODO ★ step 9 « L'application en compose » : … (le TODO de cet après-midi, laisse-le)
+
+volumes:
+  db-data:
   # TODO ★★ step 8 « La base en compose » : a service db, from the image mariadb:11.4,
   #   with the root password in MARIADB_ROOT_PASSWORD, the port 3307 of your computer
   #   linked to the port 3306 of the container, a volume for /var/lib/mysql,
